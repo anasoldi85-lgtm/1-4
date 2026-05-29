@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POOROM | Financial Information Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        :root {
+            --main-dark: #333333;
+            --main-light-blue: #A0BDE6;
+            --aux-dark-blue: #2153B8;
+            --highlight-red: #E63946;
+            --highlight-orange: #FF9500;
+            --neutral-blue: #8FB5E4;
+            --neutral-yellow: #FFC136;
+            --light-gray: #f5f7fa;
+            --mid-gray: #e0e4eb;
+        }
+        body {
+            color: var(--main-dark);
+            background: #ffffff;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+        /* Header & Nav */
+        header {
+            background-color: var(--main-dark);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-wrap {
+            padding: 15px 0;
+        }
+        .logo-wrap h2 {
+            color: var(--main-light-blue);
+            font-size: 26px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            padding: 22px 0;
+            display: inline-block;
+            font-weight: 400;
+        }
+        nav ul li a:hover {
+            color: var(--main-light-blue);
+        }
+        .mobile-menu-btn {
+            display: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        /* Banner */
+        .banner {
+            width: 100%;
+            height: 85vh;
+            background: linear-gradient(rgba(51,51,51,0.7),rgba(33,83,184,0.6)), url('https://anasoldi85-lgtm.github.io/1-4/15.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to top, #fff, transparent);
+        }
+        .banner-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+        .banner-content h1 {
+            font-size: 56px;
+            margin-bottom: 25px;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+        .banner-content p {
+            font-size: 20px;
+            max-width: 650px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+        .banner-btn {
+            padding: 15px 36px;
+            background: var(--highlight-orange);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(255,149,0,0.3);
+        }
+        .banner-btn:hover {
+            background: var(--highlight-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230,57,70,0.3);
+        }
+        /* Common Section Style */
+        section {
+            padding: 100px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        .section-title h2 {
+            font-size: 38px;
+            color: var(--main-dark);
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 600;
+        }
+        .section-title h2::after {
+            content: '';
+            width: 80px;
+            height: 3px;
+            background: var(--aux-dark-blue);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            border-radius: 3px;
+        }
+        .section-title p {
+            margin-top: 20px;
+            color: #666;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+        /* Subtitle Style */
+        .sub-title {
+            font-size: 22px;
+            color: var(--aux-dark-blue);
+            margin-bottom: 18px;
+            font-weight: 600;
+            display: block;
+        }
+        .content-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--neutral-blue);
+            margin: 25px 0;
+        }
+        /* About Us Page */
+        #about {
+            scroll-margin-top:70px;
+        }
+        .about-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img-box {
+            width: 100%;
+            min-height: 480px;
+            background: url('https://anasoldi85-lgtm.github.io/1-4/16.jpg') center/cover no-repeat;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+        .about-img-box:hover {
+            transform: translateY(-5px);
+        }
+        .about-text {
+            padding: 0 15px;
+        }
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: var(--aux-dark-blue);
+            font-weight: 600;
+        }
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 22px;
+            font-size: 16px;
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-feature-icon {
+            color: var(--highlight-orange);
+            font-size: 18px;
+        }
+        /* Service Section */
+        #services {
+            scroll-margin-top:70px;
+            background: linear-gradient(135deg, var(--main-light-blue) 0%, #90b0e0 100%);
+            margin-left: calc(-50vw + 50%);
+            margin-right: calc(-50vw + 50%);
+            max-width: unset;
+            padding: 100px 20px;
+        }
+        .service-inner {
+            max-width:1400px;
+            margin:0 auto;
+            padding:0 20px;
+        }
+        .service-grid {
+            display:grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 35px;
+        }
+        .service-card {
+            background:#fff;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow:0 6px 20px rgba(33,83,184,0.15);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow:0 12px 28px rgba(33,83,184,0.2);
+        }
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background:var(--highlight-red);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin-bottom: 25px;
+            color:#fff;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(230,57,70,0.2);
+        }
+        .service-card h4 {
+            font-size: 22px;
+            margin-bottom: 18px;
+            color:var(--main-dark);
+            font-weight: 600;
+        }
+        .service-card p {
+            line-height:1.75;
+            color:#555;
+            flex: 1;
+            font-size: 15px;
+        }
+        .service-card .service-detail {
+            margin-top: 20px;
+            font-size: 14px;
+            color: var(--aux-dark-blue);
+            padding-top: 15px;
+            border-top: 1px solid var(--mid-gray);
+        }
+        /* Data Module */
+        .data-module {
+            margin-top: 80px;
+            background: rgba(255,255,255,0.95);
+            padding: 50px 40px;
+            border-radius: 10px;
+            display:grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+            box-shadow: 0 8px 24px rgba(33,83,184,0.1);
+        }
+        .data-item {
+            text-align:center;
+            padding: 15px 0;
+        }
+        .data-num {
+            font-size: 48px;
+            font-weight: 700;
+            color:var(--highlight-orange);
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+        .data-desc {
+            color:var(--aux-dark-blue);
+            font-size: 16px;
+            font-weight: 500;
+        }
+        /* Team Section */
+        #team {
+            scroll-margin-top:70px;
+            background-color: var(--light-gray);
+            margin-left: calc(-50vw + 50%);
+            margin-right: calc(-50vw + 50%);
+            max-width: unset;
+            padding: 100px 20px;
+        }
+        .team-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .team-grid {
+            display:grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 30px;
+        }
+        .team-card {
+            background:#fff;
+            box-shadow:0 5px 15px rgba(51,51,51,0.1);
+            overflow:hidden;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow:0 10px 25px rgba(51,51,51,0.15);
+        }
+        .team-img {
+            width:100%;
+            height: 280px;
+            background:url('https://anasoldi85-lgtm.github.io/1-4/17.jpg') center/cover no-repeat;
+            position: relative;
+        }
+        .team-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to top, rgba(0,0,0,0.3), transparent);
+        }
+        .team-info {
+            padding: 25px;
+        }
+        .team-info h4 {
+            font-size: 20px;
+            color:var(--main-dark);
+            font-weight: 600;
+        }
+        .team-info .position {
+            display:block;
+            margin: 8px 0 12px;
+            color:var(--aux-dark-blue);
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .team-info .bio {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+        /* Contact Section */
+        #contact {
+            scroll-margin-top:70px;
+            background:#fff;
+            margin-left:calc(-50vw + 50%);
+            margin-right:calc(-50vw + 50%);
+            max-width: unset;
+            padding: 100px 20px;
+        }
+        .contact-inner {
+            max-width:1400px;
+            margin:0 auto;
+            padding:0 20px;
+        }
+        .contact-wrap {
+            display:grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color:var(--aux-dark-blue);
+            font-weight: 600;
+        }
+        .contact-item {
+            display:flex;
+            align-items:flex-start;
+            gap: 20px;
+            margin-bottom: 28px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 8px;
+        }
+        .contact-icon-box {
+            width: 48px;
+            height: 48px;
+            background:var(--main-light-blue);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:var(--aux-dark-blue);
+            flex-shrink:0;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(127,171,228,0.2);
+        }
+        .contact-text h5 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color:var(--main-dark);
+            font-weight: 600;
+        }
+        .contact-text p {
+            color:#555;
+            line-height:1.7;
+            font-size: 15px;
+        }
+        /* Contact Form */
+        .contact-form {
+            background-color: var(--light-gray);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+        .contact-form form {
+            display:flex;
+            flex-direction:column;
+            gap: 22px;
+        }
+        .form-row {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap: 22px;
+        }
+        .contact-form label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 6px;
+            display: inline-block;
+            font-weight: 500;
+        }
+        .contact-form input,.contact-form textarea {
+            width:100%;
+            padding: 16px;
+            border: 1px solid var(--mid-gray);
+            border-radius: 6px;
+            font-size: 15px;
+            outline:none;
+            transition:all 0.3s;
+            background-color: #fff;
+        }
+        .contact-form input:focus,.contact-form textarea:focus {
+            border-color:var(--aux-dark-blue);
+            box-shadow: 0 0 0 3px rgba(33,83,184,0.1);
+        }
+        .contact-form textarea {
+            min-height: 180px;
+            resize:none;
+        }
+        .submit-btn {
+            width:fit-content;
+            padding: 16px 42px;
+            background:var(--aux-dark-blue);
+            color:#fff;
+            border:none;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor:pointer;
+            transition:all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(33,83,184,0.2);
+        }
+        .submit-btn:hover {
+            background:var(--highlight-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(230,57,70,0.2);
+        }
+        .success-msg {
+            color:#27ae60;
+            margin-top: 20px;
+            display:none;
+            font-size: 16px;
+            padding: 15px;
+            background-color: rgba(39,174,96,0.1);
+            border-radius: 6px;
+            border-left: 4px solid #27ae60;
+        }
+        /* Footer */
+        footer {
+            background:var(--main-dark);
+            color:#fff;
+            padding: 80px 20px 40px;
+        }
+        .footer-inner {
+            max-width:1400px;
+            margin:0 auto;
+            display:grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        .footer-col h4 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color:var(--main-light-blue);
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(160,189,230,0.2);
+            display: inline-block;
+        }
+        .footer-col p {
+            line-height:1.8;
+            opacity:0.85;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .footer-col ul {
+            list-style:none;
+        }
+        .footer-col ul li {
+            margin-bottom: 15px;
+        }
+        .footer-col ul li a {
+            color:#ddd;
+            text-decoration:none;
+            opacity:0.85;
+            transition:all 0.3s;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-col ul li a:hover {
+            opacity:1;
+            color:var(--main-light-blue);
+            transform: translateX(5px);
+        }
+        .footer-col ul li a::before {
+            content: '→';
+            color: var(--main-light-blue);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .footer-col ul li a:hover::before {
+            opacity: 1;
+        }
+        .copyright {
+            text-align:center;
+            padding-top: 35px;
+            border-top:1px solid #444;
+            opacity:0.75;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        /* Mobile Responsive */
+        @media(max-width:992px){
+            nav ul {
+                position:fixed;
+                top:70px;
+                left:-100%;
+                flex-direction:column;
+                background:var(--main-dark);
+                width:100%;
+                height:calc(100vh - 70px);
+                padding:40px 30px;
+                transition:left 0.4s ease;
+                z-index: 998;
+            }
+            nav ul.active {
+                left:0;
+            }
+            .mobile-menu-btn {
+                display:block;
+            }
+            .about-wrap {
+                grid-template-columns:1fr;
+                gap: 40px;
+            }
+            .about-img-box {
+                min-height: 380px;
+            }
+            .service-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .team-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .data-module {
+                grid-template-columns: repeat(2,1fr);
+                gap: 20px;
+                padding: 35px 20px;
+            }
+            .contact-wrap {
+                grid-template-columns:1fr;
+                gap: 40px;
+            }
+            .footer-inner {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .data-num {
+                font-size: 40px;
+            }
+            section {
+                padding: 80px 20px;
+            }
+        }
+        @media(max-width:576px){
+            .service-grid {
+                grid-template-columns:1fr;
+                gap: 25px;
+            }
+            .team-grid {
+                grid-template-columns:1fr;
+            }
+            .data-module {
+                grid-template-columns:1fr;
+            }
+            .form-row {
+                grid-template-columns:1fr;
+            }
+            .banner-content h1 {
+                font-size: 38px;
+            }
+            .banner-content p {
+                font-size: 18px;
+            }
+            section {
+                padding: 60px 15px;
+            }
+            .section-title h2 {
+                font-size: 32px;
+            }
+            .contact-form {
+                padding: 25px;
+            }
+            .contact-item {
+                padding: 10px;
+            }
+            .banner {
+                height: 75vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-wrap">
+                <h2>POOROM</h2>
+            </div>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="menuBtn">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Banner -->
+    <section id="home" style="padding:0;max-width:unset;">
+        <div class="banner">
+            <div class="banner-content">
+                <h1>Professional Financial Information<br>Consulting Solutions</h1>
+                <p>POOROM delivers customized financial analysis, market research and investment advisory services for global enterprises and individual investors with decades of industry experience.</p>
+                <a href="#contact" class="banner-btn">Get In Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about">
+        <div class="section-title">
+            <h2>About POOROM</h2>
+            <p>Founded in Canterbury UK, POOROM has grown into a trusted financial consulting partner across European and global financial markets, providing professional and reliable financial advisory services to clients worldwide.</p>
+        </div>
+        <div class="about-wrap">
+            <div class="about-img-box"></div>
+            <div class="about-text">
+                <h3>Your Reliable Financial Consulting Partner</h3>
+                <span class="sub-title">Our Mission</span>
+                <p>POOROM is a UK-based professional financial information consulting firm registered in Canterbury, England. We focus on providing objective market data analysis, asset allocation consultation, financial risk assessment and industrial economic research for clients worldwide.</p>
+                
+                <div class="content-divider"></div>
+                
+                <span class="sub-title">Our Expertise</span>
+                <p>Our core team consists of certified financial analysts, senior investment consultants and macroeconomic researchers from top financial institutions. We strictly follow UK financial regulatory standards to ensure all consulting suggestions are compliant, accurate and tailored for different client needs.</p>
+                
+                <span class="sub-title">Our Services Scope</span>
+                <p>From small individual investment planning to large enterprise financial strategy layout, we provide full-cycle one-stop financial information consulting services covering all major global financial markets.</p>
+                
+                <div class="about-features">
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✓</span>
+                        <span>Regulatory Compliance & Risk Control</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✓</span>
+                        <span>Customized Financial Solutions</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✓</span>
+                        <span>Global Market Expertise</span>
+                    </div>
+                    <div class="about-feature-item">
+                        <span class="about-feature-icon">✓</span>
+                        <span>Data-Driven Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Services Section -->
+    <section id="services">
+        <div class="service-inner">
+            <div class="section-title">
+                <h2>Our Core Services</h2>
+                <p>Comprehensive financial consulting covering market research, risk control and investment planning, tailored to meet the unique needs of each client.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h4>Financial Market Analysis</h4>
+                    <p>Real-time global capital market data sorting, trend prediction and regular industry financial research reports for stock, forex and commodity markets.</p>
+                    <div class="service-detail">
+                        • Daily/weekly market updates<br>
+                        • Technical & fundamental analysis<br>
+                        • Market trend forecasting
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h4>Financial Risk Consulting</h4>
+                    <p>Customized risk identification, assessment and control solutions for corporate finance and personal investment portfolio risk management.</p>
+                    <div class="service-detail">
+                        • Risk assessment framework<br>
+                        • Mitigation strategies<br>
+                        • Compliance monitoring
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💼</div>
+                    <h4>Investment Advisory Service</h4>
+                    <p>Targeted asset allocation advice based on client capital scale, risk preference and long-term investment return goals.</p>
+                    <div class="service-detail">
+                        • Portfolio optimization<br>
+                        • Investment strategy design<br>
+                        • Performance monitoring
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📈</div>
+                    <h4>Industrial Economic Research</h4>
+                    <p>Industry policy interpretation, upstream and downstream financial chain analysis and industrial investment prospect evaluation.</p>
+                    <div class="service-detail">
+                        • Industry trend analysis<br>
+                        • Policy impact assessment<br>
+                        • Competitive landscape research
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📑</div>
+                    <h4>Enterprise Financial Planning</h4>
+                    <p>Business financing planning, cost control consulting and financial structure optimization for medium and small enterprises.</p>
+                    <div class="service-detail">
+                        • Capital structure optimization<br>
+                        • Cost management strategies<br>
+                        • Financing plan design
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌍</div>
+                    <h4>Cross-border Finance Consult</h4>
+                    <p>Overseas asset layout consulting, cross-border capital flow planning and international financial policy analysis for global investors.</p>
+                    <div class="service-detail">
+                        • Cross-border tax planning<br>
+                        • Foreign exchange risk management<br>
+                        • International regulatory compliance
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Data Module -->
+            <div class="data-module">
+                <div class="data-item">
+                    <div class="data-num">15+</div>
+                    <div class="data-desc">Years Industry Experience</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-num">1200+</div>
+                    <div class="data-desc">Global Cooperated Clients</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-num">50+</div>
+                    <div class="data-desc">Professional Analysts</div>
+                </div>
+                <div class="data-item">
+                    <div class="data-num">98%</div>
+                    <div class="data-desc">Client Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section -->
+    <section id="team">
+        <div class="team-inner">
+            <div class="section-title">
+                <h2>Our Professional Team</h2>
+                <p>Elite financial experts with rich practical experience in global financial consulting field, dedicated to delivering exceptional service and insights.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h4>Richard Wilson</h4>
+                        <span class="position">Founder & CEO</span>
+                        <p class="bio">20+ years of experience in global macro finance, former senior advisor at a top European investment bank, specializing in cross-border investment strategy and risk management.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h4>Sarah Miller</h4>
+                        <span class="position">Chief Financial Analyst</span>
+                        <p class="bio">Certified Financial Analyst (CFA) with 15 years of experience in financial market analysis, expert in quantitative analysis and investment risk assessment.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h4>James Cooper</h4>
+                        <span class="position">Senior Market Consultant</span>
+                        <p class="bio">Specialist in cross-border finance and international market operations, with extensive experience in emerging markets investment and capital flow management.</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-img"></div>
+                    <div class="team-info">
+                        <h4>Emma Thompson</h4>
+                        <span class="position">Industrial Research Director</span>
+                        <p class="bio">Economic policy researcher with PhD in Applied Economics, focusing on industrial chain analysis and policy impact evaluation for global clients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact">
+        <div class="contact-inner">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Reach out for free financial consulting inquiry and business cooperation negotiation. Our team will respond promptly to your needs.</p>
+            </div>
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <h3>Company Contact Details</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon-box">📍</div>
+                        <div class="contact-text">
+                            <h5>Office Address</h5>
+                            <p>England Canterbury 94 Stour St, CT1 2AD, United Kingdom</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box">📞</div>
+                        <div class="contact-text">
+                            <h5>Contact Phone</h5>
+                            <p>+44 7827827277 (Direct Line)<br>+44 1227 788 999 (Office Line)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box">✉️</div>
+                        <div class="contact-text">
+                            <h5>Official Email</h5>
+                            <p>info@poorom-finance.co.uk (General Inquiries)<br>consult@poorom-finance.co.uk (Consulting Services)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon-box">🕒</div>
+                        <div class="contact-text">
+                            <h5>Business Hours</h5>
+                            <p>Monday - Friday: 9:00 AM - 18:00 PM (UK Local Time)<br>Emergency Support: 24/7 for VIP Clients</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div>
+                                <label for="fullName">Your Full Name</label>
+                                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div>
+                                <label for="email">Your Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email address" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="phone">Your Contact Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        <div>
+                            <label for="message">Your Inquiry</label>
+                            <textarea id="message" placeholder="Please describe your consulting needs, project requirements or any questions you may have..." required></textarea>
+                        </div>
+                        <button class="submit-btn" type="submit">Submit Your Message</button>
+                        <div class="success-msg" id="successTip">Your message has been submitted successfully! Our professional consultant will contact you within 2 working days to discuss your needs in detail.</div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-col">
+                <h4>About POOROM</h4>
+                <p>UK registered financial information consulting firm located in Canterbury, specializing in global financial analysis, investment consulting and enterprise financial planning services. We are committed to providing objective, professional and customized financial solutions for clients worldwide.</p>
+                <p>Regulatory Registration Number: FRN 897654 | Company Registration Number: 12345678</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home Page</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#team">Expert Team</a></li>
+                    <li><a href="#contact">Contact Information</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Information</h4>
+                <p>Address: England Canterbury 94 Stour St, CT1 2AD</p>
+                <p>Phone: +44 7827827277 | +44 1227 788 999</p>
+                <p>Email: info@poorom-finance.co.uk</p>
+                <p>Business Hours: Mon-Fri 9:00-18:00 (GMT+1)</p>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 POOROM Financial Consulting. All Rights Reserved.<br>
+            Registered in England and Wales | Authorized and regulated by the Financial Conduct Authority (FCA)
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navMenu = document.getElementById('navMenu');
+        menuBtn.addEventListener('click',()=>{
+            navMenu.classList.toggle('active');
+        })
+        
+        // Close mobile menu after nav click
+        document.querySelectorAll('#navMenu a').forEach(item=>{
+            item.addEventListener('click',()=>{
+                navMenu.classList.remove('active');
+            })
+        })
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+            anchor.addEventListener('click',function(e){
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEle = document.querySelector(targetId);
+                if(targetEle){
+                    targetEle.scrollIntoView({behavior:'smooth'});
+                }
+            })
+        })
+        
+        // Form submit always show success
+        const contactForm = document.getElementById('contactForm');
+        const successTip = document.getElementById('successTip');
+        contactForm.addEventListener('submit',function(e){
+            e.preventDefault();
+            successTip.style.display = 'block';
+            contactForm.reset();
+            setTimeout(()=>{
+                successTip.style.display = 'none';
+            },8000)
+        })
+        
+        // Add scroll animation for elements
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.service-card, .team-card, .about-img-box');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                if(position.top < window.innerHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Initialize element styles
+        document.querySelectorAll('.service-card, .team-card, .about-img-box').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(20px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+        
+        // Trigger scroll event on load
+        window.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
